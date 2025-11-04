@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Med Karim Slouma - Développeur Frontend</title>
+
+  <!-- Description & auteur : modifiez ici si besoin -->
+  <meta name="description" content="Portfolio de Med Karim Slouma, développeur frontend passionné par le design intuitif et les interfaces modernes" />
+  <meta name="author" content="Med Karim Slouma" />
+
+  <!-- Open Graph (partage) -->
+  <meta property="og:title" content="Med Karim Slouma - Développeur Frontend" />
+  <meta property="og:description" content="Portfolio de Med Karim Slouma, développeur frontend passionné par le design intuitif et les interfaces modernes" />
+  <meta property="og:type" content="website" />
+
+  <!-- Fonts: changez ou remplacez la ligne si vous voulez une autre police -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Feuille de styles principale -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <!-- Section Héros -->
+  <section class="hero">
+    <!-- 
+      Image responsive :
+      - Placer les images optimisées dans assets/images/
+      - Fournir WEBP + JPG et plusieurs résolutions pour srcset
+      - L'attribut loading="lazy" réduit le coût de chargement initial
+    -->
+    <picture>
+      <source type="image/webp"
+        srcset="
+          ./assets/karim.jpeg 480w,
+          ./assets/karim.jpeg 800w,
+          ./assets/karim.jpeg 1200w"
+        sizes="(max-width:640px) 128px, (max-width:1024px) 160px, 200px">
+      <img
+        id="profilePhoto"
+        class="profile-photo"
+        src="./assets/karim.jpeg"
+        srcset="./assets/karim.jpeg 480w, ./assets/karim.jpeg 800w, ./assets/karim.jpeg 1200w"
+        sizes="(max-width:640px) 128px, (max-width:1024px) 160px, 200px"
+        alt="Photo de profil de Med Karim Slouma"
+        loading="lazy"
+        decoding="async"
+        width="160" height="160">
+    </picture>
+
+    <!-- Nom / titre -->
+    <h1>Med Karim Slouma</h1>
+
+    <!-- Sous-titre / pitch -->
+    <h2>
+      Développeur Frontend passionné par le design intuitif, les interfaces modernes et les expériences web fluides.
+    </h2>
+
+    <!-- CTA: scroll vers la section Projets -->
+    <button class="btn-primary" id="ctaButton">
+      Voir mes projets
+    </button>
+  </section>
+
+  <!-- Section Projets -->
+  <section id="projects" class="projects-section">
+    <h2>Mes Projets</h2>
+    <p>Ici apparaîtront mes créations web les plus récentes.</p>
+  </section>
+
+  <!-- Script principal
+       index.js gère : blur-up de l'image, gestion des erreurs d'image et scroll smooth.
+       Modifiez index.js si vous changez les IDs ou la logique. -->
+  <script src="index.js"></script>
+</body>
+</html>

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Med Karim Slouma - Développeur Frontend</title>
+  <meta name="description" content="Portfolio de Med Karim Slouma, développeur frontend passionné par le design intuitif et les interfaces modernes" />
+  <meta name="author" content="Med Karim Slouma" />
+
+  <meta property="og:title" content="Med Karim Slouma - Développeur Frontend" />
+  <meta property="og:description" content="Portfolio de Med Karim Slouma, développeur frontend passionné par le design intuitif et les interfaces modernes" />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #7c3aed;
+      --primary-dark: #6d28d9;
+      --primary-light: #8b5cf6;
+      --background: #faf9fe;
+      --background-secondary: #e7f5ff;
+      --text-primary: #1a1a1a;
+      --text-secondary: #666;
+      --border-color: rgba(124, 58, 237, 0.3);
+      --letter-spacing: 0.2px;            /* interlettrage global */
+      --heading-letter-spacing: 0.6px;    /* interlettrage pour titres */
+      --base-line-height: 1.75;           /* interlignage global */
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: linear-gradient(135deg, var(--background) 0%, var(--background-secondary) 100%);
+      color: var(--text-primary);
+      min-height: 100vh;
+      line-height: var(--base-line-height);
+      letter-spacing: var(--letter-spacing);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 100vh;
+      padding: 2rem;
+      gap: 1rem; /* espace entre éléments de la hero */
+    }
+
+    .profile-photo {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      border: 4px solid var(--border-color);
+      object-fit: cover;
+      margin-bottom: 2rem;
+      box-shadow: 0 4px 20px rgba(124, 58, 237, 0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .profile-photo:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 30px rgba(124, 58, 237, 0.15);
+    }
+
+    h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+      letter-spacing: var(--heading-letter-spacing);
+    }
+
+    h2 {
+      font-size: 1.125rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      max-width: 36rem;
+      margin: 0 auto 1.5rem;
+      letter-spacing: 0.35px;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: white;
+      padding: 0.875rem 2rem;
+      border-radius: 9999px;
+      font-weight: 600;
+      font-size: 1rem;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 4px 20px rgba(124, 58, 237, 0.1);
+      margin-top: 1rem;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-dark);
+      transform: scale(1.05);
+      box-shadow: 0 8px 30px rgba(124, 58, 237, 0.15);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .projects-section {
+      padding: 5rem 2rem;
+      text-align: center;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.7) 0%, rgba(255, 255, 255, 0.9) 100%);
+    }
+
+    .projects-section h2 {
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 1rem;
+    }
+
+    .projects-section p {
+      color: var(--text-secondary);
+      font-size: 1.125rem;
+      max-width: 48rem;
+      margin: 0 auto;
+    }
+
+    /* Responsive */
+    @media (max-width: 640px) {
+      h1 {
+        font-size: 2rem;
+      }
+
+      h2 {
+        font-size: 1.125rem;
+      }
+
+      .profile-photo {
+        width: 128px;
+        height: 128px;
+      }
+
+      .btn-primary {
+        padding: 0.75rem 1.75rem;
+        font-size: 0.9375rem;
+      }
+
+      .projects-section {
+        padding: 3rem 1rem;
+      }
+
+      .projects-section h2 {
+        font-size: 1.5rem;
+      }
+
+      .projects-section p {
+        font-size: 1rem;
+      }
+    }
+
+    /* Animation au chargement */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero > * {
+      animation: fadeInUp 0.6s ease-out forwards;
+    }
+
+    .profile-photo {
+      animation-delay: 0.1s;
+    }
+
+    h1 {
+      animation-delay: 0.2s;
+    }
+
+    h2 {
+      animation-delay: 0.3s;
+    }
+
+    .btn-primary {
+      animation-delay: 0.4s;
+    }
+  </style>
+</head>
+
+<body>
+  <section class="hero">
+    <img 
+      src="karim.jpeg"
+      alt="Photo de profil de Med Karim Slouma"
+      class="profile-photo"
+      id="profilePhoto">
+
+    <h1>Med Karim Slouma</h1>
+
+    <h2>
+      Développeur Frontend passionné par le design intuitif, les interfaces modernes et les expériences web fluides.
+    </h2>
+
+    <button class="btn-primary" id="ctaButton">
+      Voir mes projets
+    </button>
+  </section>
+
+  <section id="projects" class="projects-section">
+    <h2>Mes Projets</h2>
+    <p>Ici apparaîtront mes créations web les plus récentes.</p>
+  </section>
+
+  <script>
+    // Défilement fluide au clic sur le bouton
+    document.getElementById('ctaButton').addEventListener('click', function() {
+      document.getElementById('projects').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    // Remplacer l'image placeholder par une vraie photo
+    // Décommentez et modifiez cette ligne pour utiliser votre propre photo
+    // document.getElementById('profilePhoto').src = 'chemin/vers/votre/photo.jpg';
+  </script>
+</body>
+</html>
